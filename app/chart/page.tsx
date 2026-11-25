@@ -28,6 +28,7 @@ import { startSubscriptionCheckout, startOwnChartCheckout } from "./checkoutActi
 import InAppBrowserNotice from "../components/InAppBrowserNotice";
 import BirthdayFields from "../components/BirthdayFields";
 import StickyUnlockBar from "./StickyUnlockBar";
+import PaywallViewTracker from "./PaywallViewTracker";
 import styles from "./page.module.css";
 
 export const dynamic = "force-dynamic";
@@ -362,6 +363,7 @@ export default async function ChartPage({
         )}
 
         {!unlocked && <StickyUnlockBar birthDate={birthDateParam} />}
+        {!unlocked && <PaywallViewTracker />}
       </div>
       </main>
       <Footer />
