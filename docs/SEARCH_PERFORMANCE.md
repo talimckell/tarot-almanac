@@ -64,16 +64,19 @@ searches (see `/month/2026-08`).
 
 - **✅ DONE 2026-11-23 — `/gift` submitted to GSC + Bing.** Tali confirmed. Watch for it entering the
   index / first impressions in the next review or two.
-- **🔨 ACTIVE DO — instrument the year-reading ($15) funnel.** CONFIRMED 2026-11-23: still **0 sales ever**
-  even as year-card season PEAKED (finder 32 uses, `/personal-year-card` jumped to pos 12.5, 2027 blog 56
-  clicks). The condition the Nov-16 reminder set is now met, so stop waiting: instrument the
-  `/personal-year-card` → $15 buy step and find where it drops. Demand is here; the conversion step is the leak.
-- **👀 WATCH (once pushed) — the SEO internal-link + FAQ changes** shipped in this session (birthday→
-  `/tarot-birth-card` prominent link across 363 pages; `/tarot-birth-chart` FAQ 5→11; chart inlinks from
-  today/month/personal-month). As of 11-23 these were committed but NOT pushed. NB `/tarot-birth-card` was
-  ALREADY climbing pre-deploy (pos 24.9→16.8, impr doubled), so read the deploy as an accelerant, not the cause.
-- **🤖 SET UP bot filtering / read real traffic off mobile+GSC.** The Windows/Singapore datacenter wave
-  repeated and grew (Windows 1,103, SG 272). The Vercel top line is now reliably misleading.
+- **✅ DONE + VERDICT — year-reading funnel instrumented, and it answered the question.** `year_buy_cta_viewed`
+  shipped Nov 25; first read (Nov 23–30): finder **81** → **saw the $15 CTA 59 (73%)** → bought **1**. So the
+  leak is **NOT visibility** (most people reach the price) — it's **value/price**: 59 saw $15 and 1 bought. Also:
+  the **first year-reading sale EVER** landed this week. NEXT: the fix is a *value* lever, not surfacing the CTA —
+  test tightening the free 12-month wheel (it may satisfy the curiosity), sharpening what $15 delivers, or price.
+  Hold for volume before acting (price-seers n=59 is solid, buyers n=1 is not).
+- **👀 WATCH — chart-paywall instrumentation (`chart_buy_cta_viewed`) went live Nov 30.** First real read is the
+  **Dec 7 review** (it was NOT live during Nov 23–30). It answers the same question for the $12 chart: of /chart
+  previewers, how many even reach the price (the suspected leak is visibility — paywall ~3.5 screens down on mobile).
+- **👀 WATCH — SEO internal-link + FAQ changes are now LIVE** (deployed ~Nov 23). `/tarot-birth-card` keeps
+  climbing (pos 24.9 → 16.8 → **15.7**); "tarot birth card" head term 60 → 42.9 → **38.3**. Compounding; keep watching.
+- **🤖 Bot filtering — lower priority now.** The Windows wave receded on its own this week (Windows 1,103 → 483);
+  Singapore datacenter traffic persists (242). Still worth a filtered view, but it's self-correcting for now.
 - **Bigger exploration raised 2026-11-16:** a **birthday-anchored year reading** (your year runs from your
   birthday, so it's always 12 fresh months ahead — fixes the "stale mid-calendar-year" problem) paired with
   the **gift angle** as a birthday-gift product. Gift plumbing already exists (chart + year reading both mint
@@ -178,6 +181,84 @@ is in bounds before building around this.
 
 **What to do now:** nothing to act on — it's a sessions game and we're early. Start noting the
 weekly organic **sessions** figure (from Vercel) alongside impressions, tracking toward 1,000.
+
+---
+
+## 2026-11-30 (window: GSC Aug 30–Nov 28 / Nov 23–30 Vercel) — FIRST YEAR-READING SALE, and the instrumentation says its leak is VALUE not visibility; bot wave receded
+
+Two big things. (1) The $15 year reading sold for the first time ever, and the `year_buy_cta_viewed`
+instrumentation (shipped Nov 25) immediately told us WHY it was stuck: it's not that people don't see the
+price — 73% of finder users reach the $15 CTA — it's that seeing $15 they don't buy. A value/price problem,
+not a visibility one. (2) The headline Vercel −36% is the bot wave LEAVING, not a real drop; real humans are flat-to-up.
+
+### ⭐ The year-reading instrumentation (first read) — the week's most useful number
+- personal_year_card finder: **81 uses** → **year_buy_cta_viewed: 59** (73% of finder users scroll to and see the
+  $15 ask) → **1 bought**. So only ~1.7% of people who SEE the $15 price buy it.
+- **Verdict: the leak is value/price, not visibility.** Most people reach the ask; they decline it. The fix is the
+  value equation (the free 12-month wheel may give away too much, the $15 value isn't vivid enough, or the price),
+  NOT surfacing the CTA. Caveat: price-seers n=59 is solid; buyers n=1 is not — hold for more weeks before acting.
+
+### 1. Google (GSC) — window ends ~Nov 28
+- Cumulative: clicks **2,567** (was 2,237), impr **81,152** (was 68,543). Last 7 (Nov 22–28): **349 / 13,452** vs
+  prev 7 **329 / 13,185** — clicks +6%, impr flat-high. Steady climb.
+- **Year-card season still accelerating:** `/blog/2027-tarot-year-card` **88 cl / 4,478 impr / pos 8.3** (was
+  56 / 2,725 — clicks +57%); `/personal-year-card` jumped to **pos 9.4** (was 12.5), 48 cl / 2,018 impr — now PAGE 1.
+- **`/tarot-birth-card` keeps climbing post-deploy: pos 15.7** (was 16.8, was 24.9 three weeks ago), 4,592 impr, 27 cl.
+  The internal-link deploy (~Nov 23) is compounding. "tarot birth card" head term pos **38.3** (was 42.9, was 60).
+- `/birthday` hub 163 cl / pos 5.9. Birthday detail agg **1,838 cl / 37,734 impr / 363 pages** = still ~78% of all clicks.
+- `/tarot-birth-chart` steady pos 11.6. "tarot birth card calculator" pos 13.3, 712 impr (holding page 2, clicks 2→4).
+
+### Query hold resolved: "tarot birth chart" CTR is permanently stuck
+- **11 cl / 1,135 impr / CTR 1.0% / pos 8.3 — identical for THREE weeks.** The Nov-10 title change is conclusively
+  dead for CTR. Stop touching the snippet; this page needs position movement (authority/time), not copy tweaks.
+
+### 2. Vercel — Nov 23–30 (the −36% is bots LEAVING, not a real drop)
+- Headline **1,095 visitors (−36%), 2,265 pv (−16%), bounce 77%** — but **Windows crashed 1,103 → 483** (the bot
+  wave receded). **Real humans ≈ mobile 524 (iOS 330 + Android 199, UP from 480) + Mac 53 ≈ ~580, flat-to-up.**
+  Singapore datacenter still present (242). So real traffic held/grew; the top line fell only because bots left.
+- Referrers (clean): **Google 370** (was 337), Bing-index **DDG 45 + Ecosia 20 + Bing 18 = 83** (was 71),
+  **checkout.stripe.com 3** (the sales), instagram 1, tiktok 1. No chatgpt/gemini this week.
+- Top pages: `/personal-year-card` **110** (nearly tripled — the runaway #1), 2027 blog 56, `/birthday` 42, and a
+  wall of `/personal-year-card/[card]` detail pages (justice 19, moon 18, strength 15…). Year-card season owns the site.
+- Events: personal_year_card finder **81** (was 32 — more than doubled), **year_buy_cta_viewed 59** (new),
+  birth_card_finder 16, personal_month_card 10, birthday_reveal 9.
+
+### 3. Bing-index (BWT)
+- Last 7 (Nov 22–28): **~17 clicks / ~350 impr** (was 15 / 286). Referrals 83/wk (was 71). Still climbing slowly.
+
+### 4. AI citations (BWT)
+- Last 7: **~348 citations / ~50 a day** (flat vs ~352). Nov 25 peaked at **90 cites / 19 cited pages**. Flat-high.
+
+### Mediavine Journey: health proxy only (resolved NO)
+Cleaner this week (bots receded) but SG remains. ~580 real humans/wk, flat, comfortably over the 1,000/30-day bar
+on real traffic. Not pursuing.
+
+### Conversions: TWO sales, including the first year reading
+From DB + live Stripe. **Nov 23–30: 2 signups → 2 paid.** One $12 own-chart (**chart_paywall** — the paywall box's
+3rd chart sale; sticky bar still 0 completed), and the **FIRST $15 year-ahead reading EVER** (clean, no abandonment).
+reached /chart 19 → clicked Buy 2 → paid 2. No new subscription (Kelly still the only sub). **All-time real paid now 7**
+(5 one-off charts + 1 subscription + 1 year reading).
+
+### Reels experiment — closed (no change; see prior entry)
+
+### Baseline to beat next week
+Google last-7: 349 cl / 13,452 impr (cumulative 2,567 / 81,152). Real humans ~580. Bing-index 83 / 17 BWT clicks.
+AI ~50/day. All-time paid 7. Year funnel: finder 81 → saw-$15 59 → bought 1. `/tarot-birth-card` pos 15.7,
+`/personal-year-card` pos 9.4, 2027 blog pos 8.3. **Watch:** chart_buy_cta_viewed (first read Dec 7); a 2nd year-reading
+sale (is the first repeatable?); does `/tarot-birth-card` keep climbing.
+
+### Optimization paths / to explore
+Ranked by expected value:
+1. **Year reading is a VALUE problem — act on that, not visibility.** 73% see $15, ~2% buy. When there's volume to
+   justify a test, the levers are: tighten the free 12-month wheel (it may be satisfying the curiosity that would
+   otherwise convert), make the $15 value vivid (what you actually get), or test price. Do NOT spend effort surfacing
+   the CTA — people already reach it.
+2. **Ride year-card season — it's the engine and it's now converting.** `/personal-year-card` page 1, 2027 blog 88
+   clicks, finder 81, and it produced the first $15 sale. ~4–6 more weeks of runway (people plan 2027 through Dec/Jan).
+3. **Watch the chart instrumentation (Dec 7 first read)** — then we'll know if the $12 chart's leak is visibility or
+   price, the same way we now know the year reading's.
+4. **Let `/tarot-birth-card` keep compounding** (pos 15.7 and climbing post-deploy); no new action, just watch.
+5. CTR on "tarot birth chart" is settled dead — stop tuning it.
 
 ---
 
