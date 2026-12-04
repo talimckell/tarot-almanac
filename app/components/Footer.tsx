@@ -70,6 +70,7 @@ export default function Footer() {
           <div className={styles.fcol}>
             <div className={styles.fcolH}>The Cards</div>
             <Link href="/tarot">All 78 Cards</Link>
+            <Link href="/draw">Pull a Card</Link>
             <Link href="/how-it-works">How It Works</Link>
             <Link href="/vs/raka">Vs. Raka</Link>
             <Link href="/vs/labyrinthos">Vs. Labyrinthos</Link>

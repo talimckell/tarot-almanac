@@ -36,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/how-it-works",
     "/tarot",
+    "/draw",
     "/tarot-birth-chart",
     "/gift",
     "/tarot-birth-card",
