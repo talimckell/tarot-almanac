@@ -3,7 +3,7 @@ import Link from "next/link";
 import SiteNav from "../components/SiteNav";
 import Footer from "../components/Footer";
 import ChartCtaButton from "../components/ChartCtaButton";
-import CardFieldMotion from "./CardFieldMotion";
+import CardFieldMotion from "../components/CardFieldMotion";
 import { MAJORS, MAJOR_SLUGS, RANKS, ELEMENT_BY_MAJOR, SUIT_BY_ELEMENT, type Element } from "../../lib/almanac";
 import styles from "./page.module.css";
 

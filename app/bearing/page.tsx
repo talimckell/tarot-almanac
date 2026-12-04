@@ -4,6 +4,7 @@ import SiteNav from "../components/SiteNav";
 import Footer from "../components/Footer";
 import { MAJORS, MAJOR_SLUGS, ELEMENT_BY_MAJOR, type Element } from "../../lib/almanac";
 import BearingHero from "./BearingHero";
+import CardFieldMotion from "../components/CardFieldMotion";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -90,7 +91,7 @@ export default function BearingPage() {
             Every Bearing is one of the Major Arcana. Find yours above, or
             read any of them here.
           </p>
-          <div className={styles.bgrid}>
+          <div className={styles.bgrid} data-card-field>
             {MAJORS.map((name, i) => (
               <Link
                 key={name}
@@ -137,6 +138,8 @@ export default function BearingPage() {
             free first.
           </p>
         </aside>
+
+        <CardFieldMotion />
       </div>
       </main>
 
