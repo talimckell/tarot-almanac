@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import styles from "./draw.module.css";
 
-export type DrawFace = { keywords: string[]; body: string };
+export type DrawFace = { keywords: string[]; body: string; affirmation: string };
 export type DrawCard = {
   slug: string;
   name: string;
@@ -133,6 +133,7 @@ export default function DrawBoard({ cards }: { cards: DrawCard[] }) {
           </span>
           <h2>{result.card.name}</h2>
           {face.keywords.length > 0 && <p className={styles.kw}>{face.keywords.join(" · ")}</p>}
+          {face.affirmation && <p className={styles.quote}>&ldquo;{face.affirmation}&rdquo;</p>}
           <p className={styles.body}>{face.body || result.card.essence}</p>
           <div className={styles.actions}>
             <Link className={styles.readLink} href={`/tarot/${result.card.slug}`}>

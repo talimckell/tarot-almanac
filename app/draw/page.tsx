@@ -27,8 +27,8 @@ export default function DrawPage() {
     glyphId: c.arcana === "major" ? `ma-${c.majorIndex}` : `suit-${(c.meta.suit ?? "").toLowerCase()}`,
     label: c.arcana === "major" ? c.numberLabel ?? "" : c.meta.rankName ?? "",
     essence: c.essence,
-    upright: { keywords: c.gift.keywords ?? [], body: c.gift.body ?? "" },
-    reversed: { keywords: c.shadow.keywords ?? [], body: c.shadow.body ?? "" },
+    upright: { keywords: c.gift.keywords ?? [], body: c.gift.body ?? "", affirmation: c.gift.affirmation ?? "" },
+    reversed: { keywords: c.shadow.keywords ?? [], body: c.shadow.body ?? "", affirmation: c.shadow.affirmation ?? "" },
   }));
 
   return (
