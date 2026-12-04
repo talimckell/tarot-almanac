@@ -214,6 +214,10 @@ export default async function Home() {
         <p className="pq-text">The card is fixed.<br /><em>What you do with it is not.</em></p>
         <div className="pq-rule" />
       </div>
+      <p style={{ textAlign: "center", fontFamily: "var(--serif)", fontSize: 16, color: "var(--charcoal)", margin: "4px 0 0" }}>
+        Still, sometimes you just want to{" "}
+        <Link href="/draw" style={{ color: "var(--indigo)" }}>pull a card &rarr;</Link>.
+      </p>
 
       {/* TOOLS — the things you can do with your birthday, ordered as a funnel */}
       <section className="tools-band">

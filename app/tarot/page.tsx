@@ -58,6 +58,14 @@ export default function TarotIndexPage() {
             things, and four suits of fourteen that carry the texture. Every
             card, with its meaning upright and reversed.
           </p>
+          <p style={{ marginTop: 12 }}>
+            <Link
+              href="/draw"
+              style={{ fontFamily: "var(--serif-sc)", fontSize: 13, letterSpacing: "0.08em", color: "var(--indigo)" }}
+            >
+              Or pull one at random &rarr;
+            </Link>
+          </p>
         </header>
 
         {/* MAJORS */}

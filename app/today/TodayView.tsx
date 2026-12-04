@@ -432,6 +432,19 @@ export default function TodayView({
 
       {/* Orientation for a cold arrival: what the two cards are and how to use them,
           no arithmetic. The last item bridges to /how-it-works for the method. */}
+      <p
+        style={{
+          textAlign: "center",
+          fontFamily: "var(--serif)",
+          fontSize: 15.5,
+          color: "var(--charcoal)",
+          margin: "30px 0 0",
+        }}
+      >
+        Today&rsquo;s cards are fixed.{" "}
+        <Link href="/draw" style={{ color: "var(--indigo)" }}>Or pull a card &rarr;</Link>
+      </p>
+
       <section className={styles.faq} aria-label="How to read this page">
         <h2 className={styles.faqHead}>How to read this</h2>
 

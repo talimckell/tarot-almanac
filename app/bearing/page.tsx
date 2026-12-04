@@ -89,7 +89,8 @@ export default function BearingPage() {
           <h2>The twenty-two Bearings</h2>
           <p className={styles.gsub}>
             Every Bearing is one of the Major Arcana. Find yours above, or
-            read any of them here.
+            read any of them here.{" "}
+            <Link href="/draw" style={{ color: "var(--indigo)" }}>Or pull one at random &rarr;</Link>
           </p>
           <div className={styles.bgrid} data-card-field>
             {MAJORS.map((name, i) => (
