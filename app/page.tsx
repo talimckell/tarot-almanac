@@ -198,7 +198,7 @@ export default async function Home() {
             <p>
               So that&rsquo;s how we make the Almanac. Like the old farmers&rsquo; almanacs that
               could name the season before it turned, your birthday lays out a lifetime of
-              cards — every day you&rsquo;ve lived and every day coming already has its
+              cards: every day you&rsquo;ve lived and every day coming already has its
               cards.
             </p>
           </div>
@@ -306,9 +306,8 @@ export default async function Home() {
             </span>
             <h3 className="prop-head">Your whole Almanac, kept for you</h3>
             <p className="prop-body">
-              This is the subscription. Every day you&rsquo;ve lived, the month ahead, your
-              birth chart, and charts for the people you love. We keep it all in one place
-              so you can come back to it whenever you like.
+              This is the subscription: every day you&rsquo;ve lived, the month ahead, your
+              birth chart, and charts for the people you love, all kept in one place.
             </p>
             <span className="prop-go">Start your Almanac &rarr;</span>
           </Link>
