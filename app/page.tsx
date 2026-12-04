@@ -11,6 +11,7 @@ import { SITE_URL } from "@/lib/site";
 import { organizationLd, serviceLd } from "@/lib/organizationSchema";
 import PrivacyNote from "./components/PrivacyNote";
 import SeasonalYearCardLink from "./components/SeasonalYearCardLink";
+import { seasonalYearPost } from "@/lib/yearCard";
 
 // Kept identical to the root layout's title/description (app/layout.tsx) — this file
 // exists to add the openGraph/twitter block the homepage was missing, not to change
@@ -137,6 +138,12 @@ export default async function Home() {
     const cookieStore = await cookies();
     birthday = parseBirthday(cookieStore.get(BIRTHDAY_COOKIE)?.value, await viewerNow());
   }
+
+  // The year shown on the year-card specimen. Uses the same seasonal logic as the
+  // /personal-year-card calculator's default (the promoted campaign year in season,
+  // else the current year), so it tracks the SEASONAL_YEAR_POST constant and never
+  // needs a manual homepage edit each season.
+  const yearAheadLabel = seasonalYearPost()?.year ?? new Date().getUTCFullYear();
 
   return (
     <>
@@ -374,7 +381,7 @@ export default async function Home() {
                 <circle cx="23" cy="8" r="2.6" fill="var(--fire)" stroke="none" />
               </svg>
             </span>
-            <div className="fb-specimen-year">2026</div>
+            <div className="fb-specimen-year">{yearAheadLabel}</div>
             <div className="fb-specimen-cap">
               One card, set by your birthday, for all twelve months.
             </div>
