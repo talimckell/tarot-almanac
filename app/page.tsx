@@ -505,7 +505,7 @@ export default async function Home() {
             </svg>
           </div>
           <p className="acct-price">Your whole Almanac, $7/month. Cancel anytime.</p>
-          <Link href="/me" className="acct-cta">Start your Almanac</Link>
+          <Link href="/me?subscribe=1#subscribe" className="acct-cta">Start your Almanac</Link>
           <div className="acct-foot">
             <p className="acct-trust">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
