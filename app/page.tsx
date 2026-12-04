@@ -477,44 +477,50 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ACCOUNT PROPOSITION */}
+      {/* ACCOUNT PROPOSITION — "quiet gate": the lede already names everything
+          that opens, so the symmetric 3-column grid is gone; a trio of engraved
+          marks stands in for it, and the reassurance lines sit under one hairline. */}
       <section className="acct-band">
-        <span className="acct-eyebrow">YOUR ALMANAC</span>
-        <StarMark size={20} style={{ display: "block", margin: "10px auto 0" }} />
-        <h2 className="acct-head">Today is free.<br /><em>A subscription opens the rest.</em></h2>
-        <p className="acct-sub">
-          Your daily cards are always free, and you don&rsquo;t need an account. Subscribe and
-          your Almanac fills in: every day you&rsquo;ve lived, the month ahead, your birth chart,
-          and charts for the people you love.
-        </p>
-        <div className="acct-cols">
-          <div className="acct-col">
-            <div className="acct-col-h">Your whole Almanac</div>
-            <div className="acct-col-b">Every day you&rsquo;ve lived, open to walk back through. And the month ahead, unfolding as you go.</div>
+        <div className="acct-gate">
+          <span className="acct-eyebrow">YOUR ALMANAC</span>
+          <StarMark size={22} style={{ display: "block", margin: "12px auto 0" }} />
+          <h2 className="acct-head">Today is free.<br /><em>A subscription opens the rest.</em></h2>
+          <p className="acct-sub">
+            Your daily cards are always free, and you don&rsquo;t need an account. Subscribe and
+            your Almanac fills in: every day you&rsquo;ve lived, the month ahead, your birth chart,
+            and charts for the people you love.
+          </p>
+          <div className="acct-trio" aria-hidden="true">
+            <svg viewBox="0 0 56 56" fill="var(--warm-stone)">
+              <path d="M28 7 L32.5 23.5 L49 28 L32.5 32.5 L28 49 L23.5 32.5 L7 28 L23.5 23.5 Z" />
+            </svg>
+            <svg viewBox="0 0 46 46" fill="none" stroke="var(--warm-stone)" strokeWidth="1.5" strokeLinecap="round">
+              <line x1="14" y1="11" x2="14" y2="35" />
+              <line x1="32" y1="11" x2="32" y2="35" />
+              <circle cx="23" cy="23" r="4.5" fill="var(--warm-stone)" stroke="none" />
+            </svg>
+            <svg viewBox="0 0 46 46" fill="none" stroke="var(--warm-stone)" strokeWidth="1.5">
+              <circle cx="18" cy="23" r="8.5" />
+              <circle cx="28" cy="23" r="8.5" />
+            </svg>
           </div>
-          <div className="acct-col">
-            <div className="acct-col-h">Your birth chart</div>
-            <div className="acct-col-b">All seven cards from the day you arrived, read together.</div>
-          </div>
-          <div className="acct-col">
-            <div className="acct-col-h">The people you love</div>
-            <div className="acct-col-b">Make a chart for anyone who matters to you, and see the cards they came in under. Yours to keep.</div>
+          <p className="acct-price">Your whole Almanac, $7/month. Cancel anytime.</p>
+          <Link href="/me" className="acct-cta">Start your Almanac</Link>
+          <div className="acct-foot">
+            <p className="acct-trust">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="1.5" />
+                <path d="M7.5 11V7a4.5 4.5 0 0 1 9 0v4" />
+              </svg>
+              Secured by Stripe
+            </p>
+            <p className="acct-guarantee">
+              $7 charged today, then monthly. Not for you? <Link href="/contact">Email us</Link>{" "}
+              within 14 days and we&rsquo;ll refund it, no questions asked.
+            </p>
+            <PrivacyNote style={{ textAlign: "center" }} />
           </div>
         </div>
-        <p className="acct-price">Your whole Almanac, $7/month. Cancel anytime.</p>
-        <Link href="/me" className="acct-cta">Start your Almanac</Link>
-        <p className="acct-trust">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <rect x="4" y="11" width="16" height="10" rx="1.5" />
-            <path d="M7.5 11V7a4.5 4.5 0 0 1 9 0v4" />
-          </svg>
-          Secured by Stripe
-        </p>
-        <p className="acct-guarantee">
-          $7 charged today, then monthly. Not for you? <Link href="/contact">Email us</Link>{" "}
-          within 14 days and we&rsquo;ll refund it, no questions asked.
-        </p>
-        <PrivacyNote style={{ textAlign: "center" }} />
       </section>
 
       {/* COMPARE — moved below the primary funnel (tools grid, feature bands,

@@ -680,17 +680,21 @@ body {
 .acct-head { font-family: var(--serif); font-weight: 300; font-size: 40px; line-height: 1.15; margin: 14px 0 0; color: var(--stone); }
 .acct-head em { font-style: italic; }
 .acct-sub { font-family: var(--serif); font-size: 19px; font-weight: 300; color: var(--vellum); margin: 16px auto 0; max-width: 54ch; }
-.acct-cols { display: flex; justify-content: center; gap: 48px; margin: 40px 0 36px; flex-wrap: wrap; text-align: left; }
-.acct-col { max-width: 240px; }
-.acct-col-h { font-family: var(--serif); font-size: 18px; color: var(--stone); }
-.acct-col-b { font-family: var(--sans); font-size: 13px; font-weight: 300; color: var(--vellum); margin-top: 6px; line-height: 1.6; }
-.acct-price { font-family: var(--sans); font-size: 13px; font-weight: 400; letter-spacing: .02em; color: var(--stone); margin: 0 0 20px; }
+.acct-gate { max-width: 620px; margin: 0 auto; }
+.acct-gate .acct-head { font-size: 46px; margin-top: 16px; }
+.acct-gate .acct-sub { font-size: 20px; margin: 20px auto 0; max-width: 46ch; }
+.acct-trio { display: flex; justify-content: center; align-items: center; gap: 44px; margin: 36px 0 0; }
+.acct-trio svg { width: 30px; height: 30px; opacity: .9; }
+.acct-price { font-family: var(--sans); font-size: 13px; font-weight: 400; letter-spacing: .02em; color: var(--stone); margin: 34px 0 20px; }
+.acct-foot { max-width: 420px; margin: 24px auto 0; padding-top: 20px; border-top: 1px solid rgba(184, 168, 144, .3); }
 .acct-cta { display: inline-block; background: var(--stone); color: var(--indigo); font-family: var(--serif-sc); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; padding: 14px 38px; text-decoration: none; transition: .15s; }
 .acct-trust { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 16px 0 0; font-family: var(--sans); font-size: 11px; letter-spacing: .03em; color: var(--warm-stone); }
 .acct-guarantee { font-family: var(--sans); font-size: 13px; font-weight: 300; color: var(--vellum); max-width: 380px; margin: 14px auto 0; line-height: 1.5; }
 .acct-guarantee a { color: var(--stone); text-decoration: underline; }
 .acct-guarantee a:hover { color: var(--vellum); }
 .acct-cta:hover { background: var(--vellum); }
+.acct-foot .acct-trust { margin: 0; }
+.acct-foot .acct-guarantee { margin: 12px auto 0; }
 
 /* ── HOMEPAGE FAQ ── */
 .faq-band { padding: 76px 60px; border-bottom: 1px solid var(--warm-stone); }
@@ -761,6 +765,9 @@ body {
   .trust-intro h2 { font-size: 30px; }
   .acct-band { padding: 48px 24px; }
   .acct-head { font-size: 30px; }
+  .acct-gate .acct-head { font-size: 30px; }
+  .acct-gate .acct-sub { font-size: 18px; }
+  .acct-trio { gap: 32px; }
   .faq-band { padding: 56px 24px; }
   .faq-intro h2 { font-size: 28px; }
 }
