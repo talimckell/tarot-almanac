@@ -375,9 +375,10 @@ export default async function Home() {
         <div className="fb-visual">
           <div className="fb-specimen">
             <span className="fb-specimen-glyph">
-              <svg viewBox="0 0 46 46" fill="none" stroke="var(--fire)" strokeWidth="1.5">
-                <circle cx="23" cy="23" r="15" />
-                <circle cx="23" cy="8" r="2.6" fill="var(--fire)" stroke="none" />
+              {/* A sun, in the Almanac's fine-line glyph style (matches the sprite's ma-19). */}
+              <svg viewBox="0 0 46 46" fill="none" stroke="var(--fire)" strokeWidth="1.5" strokeLinecap="round">
+                <circle cx="23" cy="23" r="8.5" />
+                <path d="M23 6 V11 M23 35 V40 M6 23 H11 M35 23 H40 M11 11 L14.5 14.5 M31.5 31.5 L35 35 M11 35 L14.5 31.5 M31.5 14.5 L35 11" />
               </svg>
             </span>
             <div className="fb-specimen-year">{yearAheadLabel}</div>

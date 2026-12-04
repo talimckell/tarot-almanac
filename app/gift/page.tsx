@@ -62,13 +62,11 @@ export default function GiftLandingPage() {
           <div className={styles.stepGrid}>
             <div className={styles.step}>
               <span className={styles.stepIcon}>
-                {/* birthday cake */}
-                <svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="var(--indigo)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M10 40 h44 v10 a4 4 0 0 1-4 4 H14 a4 4 0 0 1-4-4 Z" />
-                  <path d="M10 44 c6 0 6 4 11 4 s5-4 11-4 5 4 11 4 5-4 11-4" />
-                  <path d="M20 40 V28 M32 40 V28 M44 40 V28" />
+                {/* their day: a sun, in the Almanac's fine-line glyph style */}
+                <svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="var(--indigo)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="32" cy="32" r="11" />
+                  <path d="M32 9 V15 M32 49 V55 M9 32 H15 M49 32 H55 M16.5 16.5 L20.6 20.6 M43.4 43.4 L47.5 47.5 M16.5 47.5 L20.6 43.4 M43.4 20.6 L47.5 16.5" />
                 </svg>
-                <span className={styles.stepStar}><Star size={16} /></span>
               </span>
               <span className={styles.stepNum}>Step 1</span>
               <h3>Tell us who it&rsquo;s for</h3>
@@ -77,14 +75,15 @@ export default function GiftLandingPage() {
 
             <div className={styles.step}>
               <span className={styles.stepIcon}>
-                {/* a little chart: two columns of cards */}
-                <svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="var(--indigo)" strokeWidth="2" aria-hidden="true">
-                  <rect x="12" y="10" width="16" height="13" rx="2" />
-                  <rect x="36" y="10" width="16" height="13" rx="2" />
-                  <rect x="12" y="41" width="16" height="13" rx="2" />
-                  <rect x="36" y="41" width="16" height="13" rx="2" />
+                {/* their chart: seven points, a Bearing at center with six around it */}
+                <svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="var(--indigo)" strokeLinecap="round" aria-hidden="true">
+                  <path d="M32 32 L18 15 M32 32 L15 32 M32 32 L18 49 M32 32 L46 15 M32 32 L49 32 M32 32 L46 49" strokeWidth="1.3" />
+                  <g fill="var(--indigo)" stroke="none">
+                    <circle cx="18" cy="15" r="2.4" /><circle cx="15" cy="32" r="2.4" /><circle cx="18" cy="49" r="2.4" />
+                    <circle cx="46" cy="15" r="2.4" /><circle cx="49" cy="32" r="2.4" /><circle cx="46" cy="49" r="2.4" />
+                    <circle cx="32" cy="32" r="3.4" />
+                  </g>
                 </svg>
-                <span className={styles.stepStarMid}><Star size={18} /></span>
               </span>
               <span className={styles.stepNum}>Step 2</span>
               <h3>We make their chart</h3>
@@ -93,12 +92,11 @@ export default function GiftLandingPage() {
 
             <div className={styles.step}>
               <span className={styles.stepIcon}>
-                {/* phone with a message */}
-                <svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="var(--indigo)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <rect x="18" y="8" width="28" height="48" rx="4" />
-                  <path d="M28 50 h8" />
+                {/* sending it off: a shooting star */}
+                <svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="var(--indigo)" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M43 15 L45.8 23.2 L54 26 L45.8 28.8 L43 37 L40.2 28.8 L32 26 L40.2 23.2 Z" fill="var(--indigo)" stroke="none" />
+                  <path d="M11 52 C21 48 27 42 33 34" strokeWidth="1.6" strokeDasharray="0.5 5.5" />
                 </svg>
-                <span className={styles.stepStar}><Star size={16} /></span>
               </span>
               <span className={styles.stepNum}>Step 3</span>
               <h3>You get a link to send</h3>
