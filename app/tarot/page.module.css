@@ -63,6 +63,7 @@
   gap: 10px;
 }
 .ccard {
+  position: relative;
   border: 1px solid var(--warm-stone);
   padding: 18px 10px 14px;
   text-align: center;
@@ -70,10 +71,12 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  transition: border-color 0.15s;
+  transition: border-color 0.15s, box-shadow 0.25s;
 }
 .ccard:hover {
   border-color: var(--indigo);
+  box-shadow: 0 8px 22px rgba(42, 37, 64, 0.1);
+  z-index: 1;
 }
 .cglyph {
   width: 42px;

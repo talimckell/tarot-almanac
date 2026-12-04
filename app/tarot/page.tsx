@@ -3,6 +3,7 @@ import Link from "next/link";
 import SiteNav from "../components/SiteNav";
 import Footer from "../components/Footer";
 import ChartCtaButton from "../components/ChartCtaButton";
+import CardFieldMotion from "./CardFieldMotion";
 import { MAJORS, MAJOR_SLUGS, RANKS, ELEMENT_BY_MAJOR, SUIT_BY_ELEMENT, type Element } from "../../lib/almanac";
 import styles from "./page.module.css";
 
@@ -64,7 +65,7 @@ export default function TarotIndexPage() {
           <h2>The Major Arcana</h2>
           <p className={styles.sub}>Twenty-two cards, the Fool&rsquo;s Journey from 0 to 21.</p>
         </div>
-        <div className={styles.cgrid}>
+        <div className={styles.cgrid} data-card-field>
           {MAJORS.map((name, i) => (
             <Link
               key={name}
@@ -98,7 +99,7 @@ export default function TarotIndexPage() {
                 <h2>{suit}</h2>
                 <span className={styles.suitel}>{elementLabel}</span>
               </div>
-              <div className={`${styles.cgrid} ${styles.minors}`}>
+              <div className={`${styles.cgrid} ${styles.minors}`} data-card-field>
                 {RANKS.map((rank) => (
                   <Link
                     key={rank}
@@ -123,6 +124,8 @@ export default function TarotIndexPage() {
           </p>
           <ChartCtaButton variant="onDark" label="See your natal chart &rarr;" margin="22px 0 0" />
         </aside>
+
+        <CardFieldMotion />
       </div>
       </main>
 
