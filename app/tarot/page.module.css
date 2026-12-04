@@ -78,6 +78,11 @@
   box-shadow: 0 8px 22px rgba(42, 37, 64, 0.1);
   z-index: 1;
 }
+/* Touch: a gentle press-scale as tap feedback (desktop gets the cursor swell instead). */
+@media (pointer: coarse) {
+  .ccard { transition: border-color 0.15s, box-shadow 0.25s, transform 0.12s ease; }
+  .ccard:active { transform: scale(0.96); }
+}
 .cglyph {
   width: 42px;
   height: 42px;
