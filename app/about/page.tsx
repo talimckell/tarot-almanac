@@ -11,7 +11,7 @@ const SITE = "https://www.tarotalmanac.com";
 export const metadata: Metadata = {
   title: "About | The Tarot Almanac",
   description:
-    "Why The Tarot Almanac exists: a deterministic tarot system built from a family of black sheep, a stealthily smart mother, and a lifelong pull between structure and the unstructured.",
+    "Why The Tarot Almanac exists: a deterministic tarot system born from a lifelong pull between structure and the unstructured, logic and intuition. Tarot numerology, where the math meets who you are today.",
   alternates: { canonical: `${SITE}/about` },
 };
 
@@ -42,37 +42,25 @@ export default function AboutPage() {
 
         <div className={styles.body}>
           <p>
+            An astrologer once told me my sun and moon sit opposite each other in my chart, a permanent
+            pull between structure and the unstructured, by design. My daily life runs on logic, the
+            masculine, the yang. I work in tech&ndash;a super masculine space. Tarot has always been the
+            pull back to yin. Yet it&rsquo;s taken me awhile to admit that it&rsquo;s not just the party
+            trick I sometimes pretended it was. It&rsquo;s actually the way into a real conversation, the
+            way a new friend tells you their hopes or fears before they&rsquo;d normally say them out loud,
+            the way every card turns out to have a silver lining if you sit with it.
+          </p>
+          <p>
             Surprisingly, it&rsquo;s from the Mormon side of my family that my first Tarot cards were passed
-            down, when I was 11. Growing up in Utah in the 80s, Mormons were the predominant culture. Yet my
-            nuclear family was not Mormon, which meant from a young age I knew both that I was somewhat set
-            apart from the collective, and could choose what to take or leave.
+            down, when I was 11. I loved the cards even before I knew what they stood for. The soft edge of
+            the pack and the way I could reshuffle to get a better answer&ndash;ha. But at some point, I found
+            myself even more intrigued by the cycle and story and system of Tarot.
           </p>
           <p>
-            My mother ran on a Puritan work ethic, and for a while we dabbled in a Missouri Synod Lutheran
-            church that wanted absolutism. When I struggled with that absolutism, my mom told me to just pick
-            and choose what I wanted. That was not what the bearded white pastor was telling me. It&rsquo;s
-            what she was telling me, and she was always the stealthily smartest person I knew. The permission
-            to take what serves you and leave the rest didn&rsquo;t come from rebellion. It came from my
-            mother, quietly, while a man with a beard was telling me to swallow the whole thing.
-          </p>
-          <p>
-            I spent my twenties ambitious for success. Successful at what, by whose measure, I never quite
-            answered. I still have a day job, and on the good days I believe in its mission. That&rsquo;s
-            real too. They&rsquo;re both mine.
-          </p>
-          <p>
-            An astrologer once told me my sun and moon sit opposite each other in my chart, a permanent pull
-            between structure and the unstructured by design. My daily life runs on logic, the masculine, the
-            yang. Tarot has always been the pull back to yin. It was never just the party trick I sometimes
-            pretended it was. It was the way into a real conversation, the way a new friend tells you their
-            hopes or fears before they&rsquo;d normally say them out loud, the way every card turns out to
-            have a silver lining if you sit with it.
-          </p>
-          <p>
-            The Almanac is the place those two halves stopped taking turns. The math is mathing: systems
+            The Almanac is the place my sun and moon stopped taking turns. The math is mathing: systems
             thinking, deterministic, checkable. But it&rsquo;s also all of that meeting you and who you are
-            today, your intuition, that first reaction you have to a card before you read its &ldquo;actual&rdquo;
-            meaning.
+            today, your intuition, that first reaction you have to a card before you read its
+            &ldquo;actual&rdquo; meaning. It&rsquo;s tarot numerology, with all that entails.
           </p>
           <p>
             I don&rsquo;t know if I believe in fate. I do think we get a choice, every day, about what we do
