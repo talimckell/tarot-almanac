@@ -2,16 +2,14 @@
 
 import { useEffect } from "react";
 
-// Prototype "A": a gentle floating-card enhancement for the /tarot grid.
-// Layered ON TOP of the real, server-rendered <a> grid as pure progressive
-// enhancement — it only sets inline transforms on existing card links, so the
-// markup, the links, and SEO are untouched. Three subtle motions, all composited:
-//   - idle drift      (each card breathes on its own slow sine)
-//   - cursor parallax (the whole field leans toward the pointer, by card depth)
-//   - hover lift       (a card rises + scales as you reach for it — "pick me")
-// Runs only on fine pointers with motion allowed, so touch/mobile and anyone with
-// prefers-reduced-motion get the plain static grid. Kept deliberately small in
-// amplitude to stay in the site's calm, engraved register (not a kinetic playground).
+// Prototype "A", v2 — proximity response, no drift.
+// The grid is STILL by default (no idle float, no parallax — nothing that moves on
+// its own, so nothing to make you seasick). As the cursor passes, the cards within a
+// small radius gently scale up, biggest nearest the pointer and easing out with
+// distance, like a wake that follows your hand. Pure progressive enhancement layered
+// on the real <a> grid: it only sets inline transforms, so markup/links/SEO are
+// untouched. Fine-pointer + motion-allowed only; touch and prefers-reduced-motion get
+// the plain static grid. Pauses when the tab is hidden.
 export default function CardFieldMotion() {
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine)").matches;
@@ -23,68 +21,82 @@ export default function CardFieldMotion() {
     );
     if (cards.length === 0) return;
 
-    // Stable per-card motion params for this mount.
-    const p = cards.map(() => ({
-      depthX: 3 + Math.random() * 5, // px of cursor parallax
-      depthY: 3 + Math.random() * 5,
-      amp: 2 + Math.random() * 3, // px of idle float
-      period: 5200 + Math.random() * 4200, // ms per float cycle
-      phase: Math.random() * Math.PI * 2,
-      hover: 0, // target lift (0/1)
-      lift: 0, // eased lift
-    }));
+    const RADIUS = 300; // px of influence — wide enough that a cluster responds, not one card
+    const MAX = 0.12; // peak extra scale for a card right under the pointer
 
-    // Pointer, normalized to viewport center (-1..1), eased toward target.
-    let tx = 0;
-    let ty = 0;
-    let cx = 0;
-    let cy = 0;
+    // Document-space centers, cached (recomputed on resize). Cards never move now,
+    // so this avoids per-frame getBoundingClientRect / layout thrash.
+    let centers: Array<{ x: number; y: number }> = [];
+    const measure = () => {
+      centers = cards.map((card) => {
+        const r = card.getBoundingClientRect();
+        return {
+          x: r.left + window.scrollX + r.width / 2,
+          y: r.top + window.scrollY + r.height / 2,
+        };
+      });
+    };
+    measure();
+    // Mount can fire before the final layout (fonts, reflow), which would leave the
+    // cached centers shifted. Re-measure next frame, after settle, on load and resize.
+    // Centers are document-space, so scrolling never invalidates them.
+    requestAnimationFrame(measure);
+    const settle = window.setTimeout(measure, 500);
+    window.addEventListener("load", measure);
+    window.addEventListener("resize", measure);
+
+    const cur = cards.map(() => 1); // eased current scale per card
+    let active = false;
+    let clientX = 0;
+    let clientY = 0;
+
     const onMove = (e: PointerEvent) => {
-      tx = (e.clientX / window.innerWidth) * 2 - 1;
-      ty = (e.clientY / window.innerHeight) * 2 - 1;
+      active = true;
+      clientX = e.clientX;
+      clientY = e.clientY;
+    };
+    const onLeave = () => {
+      active = false;
     };
     window.addEventListener("pointermove", onMove, { passive: true });
-
-    const cleanups: Array<() => void> = [];
-    cards.forEach((card, i) => {
-      const on = () => {
-        p[i].hover = 1;
-      };
-      const off = () => {
-        p[i].hover = 0;
-      };
-      card.addEventListener("pointerenter", on);
-      card.addEventListener("pointerleave", off);
-      card.style.willChange = "transform";
-      cleanups.push(() => {
-        card.removeEventListener("pointerenter", on);
-        card.removeEventListener("pointerleave", off);
-      });
-    });
+    document.addEventListener("mouseleave", onLeave);
+    window.addEventListener("blur", onLeave);
 
     let raf = 0;
     let running = true;
-    const start = performance.now();
 
-    const frame = (now: number) => {
+    const frame = () => {
       if (!running) return;
-      cx += (tx - cx) * 0.06;
-      cy += (ty - cy) * 0.06;
-      const t = now - start;
+      const mx = clientX + window.scrollX;
+      const my = clientY + window.scrollY;
       for (let i = 0; i < cards.length; i++) {
-        const c = p[i];
-        c.lift += (c.hover - c.lift) * 0.15;
-        const floatY = Math.sin((t / c.period) * Math.PI * 2 + c.phase) * c.amp;
-        const x = cx * c.depthX;
-        const y = cy * c.depthY + floatY + c.lift * -8;
-        const scale = 1 + c.lift * 0.05;
-        cards[i].style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
+        let target = 1;
+        if (active) {
+          const c = centers[i];
+          const dx = c.x - mx;
+          const dy = c.y - my;
+          const d = Math.hypot(dx, dy);
+          if (d < RADIUS) {
+            // linear falloff: 1 at the pointer, 0 at the radius edge — a gentle
+            // gradient so the cluster around the cursor grows, biggest at center.
+            const f = 1 - d / RADIUS;
+            target = 1 + MAX * f;
+          }
+        }
+        cur[i] += (target - cur[i]) * 0.2;
+        const s = cur[i];
+        if (s > 1.002) {
+          cards[i].style.transform = `scale(${s.toFixed(3)})`;
+          cards[i].style.zIndex = String(Math.round((s - 1) * 1000));
+        } else {
+          cards[i].style.transform = "";
+          cards[i].style.zIndex = "";
+        }
       }
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
 
-    // Pause the loop when the tab is hidden, to spend no cycles in the background.
     const onVis = () => {
       if (document.hidden) {
         running = false;
@@ -99,12 +111,16 @@ export default function CardFieldMotion() {
     return () => {
       running = false;
       cancelAnimationFrame(raf);
+      window.clearTimeout(settle);
+      window.removeEventListener("load", measure);
+      window.removeEventListener("resize", measure);
       window.removeEventListener("pointermove", onMove);
+      document.removeEventListener("mouseleave", onLeave);
+      window.removeEventListener("blur", onLeave);
       document.removeEventListener("visibilitychange", onVis);
-      cleanups.forEach((fn) => fn());
       cards.forEach((card) => {
         card.style.transform = "";
-        card.style.willChange = "";
+        card.style.zIndex = "";
       });
     };
   }, []);
