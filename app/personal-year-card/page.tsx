@@ -12,6 +12,7 @@ import { MAJORS, MAJOR_SLUGS, ELEMENT_BY_MAJOR } from "../../lib/almanac";
 import { YEAR_CARD_FAQ } from "../../lib/yearCard";
 import { serviceLd } from "../../lib/organizationSchema";
 import YearCardCalculator from "./YearCardCalculator";
+import sampleReading from "../../content/year-reading-sample.json";
 import "./styles.css";
 
 const CANONICAL = `${SITE_URL}/personal-year-card`;
@@ -88,7 +89,7 @@ export default async function PersonalYearCardHub({
           {nowYear} below, or look ahead to {nextYear}.
         </p>
 
-        <YearCardCalculator resume={resume} />
+        <YearCardCalculator resume={resume} sampleTaste={sampleReading.sections.framing} />
 
         <p className="pyc-season" style={{ textAlign: "center", margin: "22px auto 0", maxWidth: 560, fontSize: 15, color: "var(--charcoal)" }}>
           The collective card for 2027 is Justice, the one everyone shares.{" "}

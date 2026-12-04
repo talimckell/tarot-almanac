@@ -36,7 +36,9 @@ function pad(n: number): string {
 
 export default function YearCardCalculator({
   resume,
+  sampleTaste,
 }: {
+  sampleTaste?: string;
   // Set only when landing back here from the sign-in redirect in checkoutActions.ts —
   // lets the result reappear immediately instead of making them redo the calculator.
   // The main post-sign-in path now goes through /personal-year-card/continue instead
@@ -208,6 +210,22 @@ export default function YearCardCalculator({
           </div>
 
           <InAppBrowserNotice />
+
+          {sampleTaste && (
+            <details className="pyc-taste">
+              <summary className="pyc-taste-summary">
+                See what the reading reads like <span className="pyc-taste-arrow">&darr;</span>
+              </summary>
+              <div className="pyc-taste-body">
+                <span className="pyc-taste-label">From a sample reading &middot; Maya&rsquo;s Tower year</span>
+                <p className="pyc-taste-prose">{sampleTaste}</p>
+                <p className="pyc-taste-lock">
+                  Yours is woven the same way, for your own cards, through all twelve months.{" "}
+                  <Link href="/personal-year-card/sample">Read the whole sample &rarr;</Link>
+                </p>
+              </div>
+            </details>
+          )}
 
           <form action={startYearReadingCheckout} className="pyc-buy" ref={buyRef}>
             <input type="hidden" name="bm" value={result.m} />

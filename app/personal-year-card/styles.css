@@ -485,6 +485,31 @@
 .pyc-buy-name:focus { outline: none; border-color: var(--indigo); }
 .pyc-buy .pyc-cta-btn { text-align: center; }
 
+/* Value "taste" at the buy step: an expandable excerpt of the real sample reading,
+   so people see what $15 delivers before deciding (the funnel's leak is value, not visibility). */
+.pyc-taste { max-width: 480px; margin: 2px auto 4px; text-align: center; }
+.pyc-taste-summary {
+  cursor: pointer; list-style: none;
+  font-family: var(--serif-sc); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--indigo); padding: 10px 6px; display: inline-flex; gap: 8px; align-items: center;
+}
+.pyc-taste-summary::-webkit-details-marker { display: none; }
+.pyc-taste-arrow { display: inline-block; transition: transform 0.2s ease; }
+.pyc-taste[open] .pyc-taste-arrow { transform: rotate(180deg); }
+.pyc-taste-body {
+  text-align: left; background: #fbf8f2; border: 1px solid var(--warm-stone);
+  border-radius: 4px; padding: 20px 22px; margin-top: 8px;
+}
+.pyc-taste-label {
+  display: block; font-family: var(--serif-sc); font-size: 11px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--label); margin-bottom: 10px;
+}
+.pyc-taste-prose {
+  font-family: var(--serif); font-size: 16.5px; line-height: 1.6; color: var(--ink); margin: 0 0 14px;
+}
+.pyc-taste-lock { font-size: 14px; color: var(--charcoal); margin: 0; }
+.pyc-taste-lock a { color: var(--indigo); }
+
 @media (max-width: 560px) {
   .pyc-wrap { padding: 40px 18px 72px; }
   .pyc-result { flex-direction: column; }
