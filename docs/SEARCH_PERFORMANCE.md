@@ -64,15 +64,16 @@ searches (see `/month/2026-08`).
 
 - **✅ DONE 2026-11-23 — `/gift` submitted to GSC + Bing.** Tali confirmed. Watch for it entering the
   index / first impressions in the next review or two.
-- **✅ DONE + VERDICT — year-reading funnel instrumented, and it answered the question.** `year_buy_cta_viewed`
-  shipped Nov 25; first read (Nov 23–30): finder **81** → **saw the $15 CTA 59 (73%)** → bought **1**. So the
-  leak is **NOT visibility** (most people reach the price) — it's **value/price**: 59 saw $15 and 1 bought. Also:
-  the **first year-reading sale EVER** landed this week. NEXT: the fix is a *value* lever, not surfacing the CTA —
-  test tightening the free 12-month wheel (it may satisfy the curiosity), sharpening what $15 delivers, or price.
-  Hold for volume before acting (price-seers n=59 is solid, buyers n=1 is not).
-- **👀 WATCH — chart-paywall instrumentation (`chart_buy_cta_viewed`) went live Nov 30.** First real read is the
-  **Dec 7 review** (it was NOT live during Nov 23–30). It answers the same question for the $12 chart: of /chart
-  previewers, how many even reach the price (the suspected leak is visibility — paywall ~3.5 screens down on mobile).
+- **🧪 FIRST CLEAN READ DUE Dec 14 — year value-taste experiment.** Shipped **Dec 4** (`<details>` taste of the
+  real sample reading at the finder's buy step, `YearCardCalculator.tsx`). The Dec 7 read was only 3 days live
+  (not clean): finder 63 → saw-$15 47 → bought 2 (~4.3%, up from 1.7%). **Dec 14 is the first full week.** If
+  price-seers→buyers holds above ~4%, the taste worked; if it falls back to ~2%, the next value lever is
+  tightening the free 12-month wheel, then price. Do NOT touch it before then.
+- **✅ DONE + VERDICT — chart funnel instrumented, and it FLIPS the diagnosis.** `chart_buy_cta_viewed` first read
+  (Dec 7): /chart **20** → saw $12 **13 (65%)** → clicked **5 (~38%)** → paid **4 (80%)**. So the chart's leak is
+  **NOT visibility and NOT value — it's traffic volume.** It converts beautifully once seen; only 20 reached it.
+  NEXT: route the much larger birthday/birth-card traffic toward /chart (internal-link audit) — see this week's
+  optimization path #1. This is now an SEO/internal-linking job, not a paywall job.
 - **👀 WATCH — SEO internal-link + FAQ changes are now LIVE** (deployed ~Nov 23). `/tarot-birth-card` keeps
   climbing (pos 24.9 → 16.8 → **15.7**); "tarot birth card" head term 60 → 42.9 → **38.3**. Compounding; keep watching.
 - **🤖 Bot filtering — lower priority now.** The Windows wave receded on its own this week (Windows 1,103 → 483);
@@ -181,6 +182,90 @@ is in bounds before building around this.
 
 **What to do now:** nothing to act on — it's a sessions game and we're early. Start noting the
 weekly organic **sessions** figure (from Vercel) alongside impressions, tracking toward 1,000.
+
+---
+
+## 2026-12-07 (window: GSC Sep 6–Dec 5 / Nov 30–Dec 7 Vercel) — BEST SALES WEEK EVER (4 paid), and the chart funnel's first read flips the diagnosis: chart converts fine, it's STARVED of traffic
+
+The week both funnels are finally instrumented — and they tell **opposite** stories. The year reading has
+plenty of traffic and leaks at **value**; the chart converts beautifully and is starved of **traffic**. Two
+different problems, two different fixes. Also: **4 paid this week** ($54) — 2 charts + 2 year readings — the
+best week yet, and the mobile sticky bar completed its first sale.
+
+### ⭐ The two funnels side by side — the week's most useful read
+- **YEAR reading:** finder **63** → saw $15 **47 (75%)** → bought **2** (~4.3% of price-seers, up from 1.7%).
+  Still value-limited. BUT the value-taste experiment only went live **Dec 4** (3 of 7 days), so this is NOT a
+  clean read — next week is. The 2 sales can't be credited to the taste yet.
+- **CHART (first read ever):** /chart **20** → saw $12 `chart_buy_cta_viewed` **13 (65%)** → clicked Buy **5
+  (~38% of price-seers)** → paid **4 (80% of starts)**. **Verdict: the chart's leak is NOT visibility (65%
+  reach the price) and NOT value (38%→80% convert) — it's TOP-OF-FUNNEL VOLUME.** Only 20 people reached /chart
+  vs 63 for the year finder. The chart is a healthy machine fed too little.
+- **So:** year reading = fix value (taste shipped, read it next week); chart = feed it traffic. The natural
+  feeders are already high-traffic: `/tarot-birth-card` (38 Vercel visitors), `/birthday` (60), `/tarot-birth-chart`
+  (21). If the chart converts at 38%→80% once seen, routing birthday/birth-card readers toward /chart is high-EV.
+
+### 1. Google (GSC) — window ends Dec 5
+- Cumulative **2,924 cl / 95,301 impr** (was 2,567 / 81,152). Last 7 (Nov 29–Dec 5): **380 cl / 12,939 impr** vs
+  prev **349 / 13,452** — clicks **+9%**, impr −4%, position holding ~12, CTR up (2.6–3.1%/day).
+- **Year-card cluster still climbing:** 2027 blog **113 cl / pos 8.46** (was 88 / 8.3); `/personal-year-card`
+  **76 cl / pos 8.69** (was 48 / 9.4) — clicks up, page 1 held. New calculator-intent queries ranking:
+  "tarot year card calculator 2026" 7 cl / pos 7.52, "tarot card of the year 2027" 5 cl / pos 8.88. The hub's
+  seasonal metadata targeting is working.
+- **`/tarot-birth-card` plateaued: pos 15.63** (was 15.7, 16.8, 24.9). The post-deploy climb paused this week —
+  watch whether it resumes or has found its ceiling at ~15.
+- `/birthday` hub 182 cl / pos 5.84, still the click engine. "tarot birth chart" head term unchanged (11 cl /
+  pos 8.26 — the settled-dead CTR query; don't touch).
+
+### 2. Vercel — Nov 30–Dec 7 (−8% headline is bot churn; real humans flat-to-up again)
+- Headline **1,123 visitors (−8%), 2,492 pv (−1%), bounce 77%.** Bot distortion persists: **Singapore 264 + China
+  81 = 345** datacenter visitors; Windows back up to 444. **Real humans ≈ iOS 353 + Android 207 + Mac 48 ≈ 608**
+  (was ~580) — up. Desktop/mobile near-even (563 / 543).
+- Referrers (clean): **Google 406** (was 370), Bing-index **DDG 58 + Ecosia 20 + Bing 12 = 90** (was 83),
+  **checkout.stripe.com 3** (the sales), **chatgpt.com 2** (AI referral back). US 359 is the real base.
+- Top pages: `/personal-year-card` **79** (still #1, off its 110 peak), 2027 blog 61, `/birthday` 60, `/` 44,
+  `/tarot-birth-card` 38, `/tarot` 35. A delivered reading got viewed in-period
+  (`/personal-year-card/reading/cmx…` 2) — delivery pipeline confirmed working.
+- Events: personal_year_card finder **63/120**, **year_buy_cta_viewed 47**, birth_card_finder 21,
+  **chart_buy_cta_viewed 13** (NEW — first read), bearing_finder 8, personal_month_card 6.
+- Year-picker intent: **2027 chosen 59×**, 2026 18×, 2025 6×, 2028 1× — 76% pick next year. The seasonal
+  default-year logic is landing people on the right year.
+- `/draw` just shipped: 1 visitor. No data yet — entry points only went live this week.
+
+### 3. Bing-index (BWT)
+- Last 7 (Nov 29–Dec 5): **~15 clicks / ~271 impr** (was 17 / 350) — slightly soft. Referrals 90/wk (was 83).
+
+### 4. AI citations (BWT)
+- Last 7: **~50/day, flat-high** (Nov 28–Dec 4 ≈ 365). **Dec 1 peaked 78 cites / 15 cited pages.** (Dec 5 = 8 is
+  a partial-day export, ignore.) Still the quiet authority engine; chatgpt.com referral reappeared in Vercel.
+
+### Mediavine Journey: health proxy only (resolved NO)
+~608 real humans/wk, comfortably over 1,000/30-day on real traffic. Not pursuing.
+
+### Conversions: 4 PAID — best week ever ($54)
+From DB + live Stripe (owner/test excluded). **Nov 30–Dec 7: 3 signups → 4 paid.** 2× $12 own-chart (one
+**chart_sticky** — the mobile sticky bar's FIRST completed sale; one **chart_paywall**), 2× $15 year reading
+(both clean, no abandonment). 1 gift-chart checkout started → abandoned. No new subscription. **All-time real
+paid now 11** (7 one-off charts + 1 subscription + 3 year readings).
+
+### Baseline to beat next week
+Google last-7: 380 cl / 12,939 impr (cum 2,924 / 95,301). Real humans ~608. Bing-index 90 referrals / 15 BWT
+clicks. AI ~50/day. All-time paid 11. **Year funnel:** finder 63 → saw-$15 47 → bought 2. **Chart funnel:**
+/chart 20 → saw-$12 13 → clicked 5 → paid 4. 2027 blog pos 8.46, `/personal-year-card` pos 8.69,
+`/tarot-birth-card` pos 15.63. **Watch:** first CLEAN read of the year value-taste (full week live); does the
+chart keep converting; does `/tarot-birth-card` resume climbing.
+
+### Optimization paths / to explore
+Ranked by expected value:
+1. **Feed the chart funnel — it converts, it just starves.** 20 → 13 saw → 5 clicked → 4 paid is a healthy
+   machine. The highest-EV move isn't fixing the chart, it's routing the birthday/birth-card traffic (which
+   already dwarfs it) toward /chart. Audit internal links from `/tarot-birth-card`, `/birthday`, `/tarot-birth-chart`
+   into the chart. This is the clearest "do something" of the week.
+2. **Read the year value-taste next week (first clean week).** Don't touch it until Dec 14's numbers. If
+   price-seers→buyers lifts above ~4%, it worked; if flat, the next lever is tightening the free 12-month wheel.
+3. **Ride year-card season — still the engine.** Page-1 Google, 76% pick 2027, 2 year sales. ~3–5 weeks runway
+   (people plan through Dec/Jan).
+4. **Watch `/tarot-birth-card`** — climb paused at pos ~15.6; see if it resumes or ceiling'd.
+5. Leave "tarot birth chart" CTR alone (settled dead).
 
 ---
 
