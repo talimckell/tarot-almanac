@@ -105,9 +105,11 @@ export default function BirthCardCalculator() {
               />
             </div>
             <p className="tbc-upnudge">
-              This is one of the seven cards in your{" "}
-              <Link href="/tarot-birth-chart">full tarot birth chart</Link>.
+              This is one of the seven cards in your full tarot birth chart.
             </p>
+            <Link className="tbc-btn" href="/chart" style={{ marginTop: 12 }}>
+              See your full chart · $12 &rarr;
+            </Link>
           </div>
         </div>
       )}

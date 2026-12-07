@@ -268,7 +268,7 @@ export default function TarotBirthCardPage() {
             <li>One reading that pulls the whole chart together</li>
           </ul>
           <p className="price">A chart is $12 on its own, or included with a subscription to the Almanac.</p>
-          <Link className="tbc-btn" href="/tarot-birth-chart">See what your chart holds &rarr;</Link>
+          <Link className="tbc-btn" href="/chart">See what your chart holds &rarr;</Link>
         </aside>
 
         <div className="trust-solo" style={{ margin: "28px auto" }}>
@@ -339,7 +339,7 @@ export default function TarotBirthCardPage() {
           </p>
           <div className="tbc-final-actions">
             <Link className="tbc-btn" href="#calculator">Find my birth card</Link>
-            <Link className="tbc-btn-ghost" href="/tarot-birth-chart">See the full chart &rarr;</Link>
+            <Link className="tbc-btn-ghost" href="/chart">See the full chart &rarr;</Link>
           </div>
         </aside>
 

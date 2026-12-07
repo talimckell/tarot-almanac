@@ -4,6 +4,7 @@
 // orphan reachable only through the sitemap. Structural/navigational copy only;
 // the interpretive content lives in each Bearing essay.
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Link from "next/link";
 import SiteNav from "../components/SiteNav";
 import Footer from "../components/Footer";
@@ -65,20 +66,27 @@ export default function BirthdayIndexPage() {
           </div>
         </section>
 
-        {months.map(({ name, days }) => (
-          <section className={styles.monthBlock} key={name}>
-            <h2 className={styles.monthName}>{name}</h2>
-            <ul className={styles.dayList}>
-              {days.map(({ m, d }) => (
-                <li key={`${m}-${d}`}>
-                  <Link className={styles.dayLink} href={`/birthday/${birthdaySlug(m, d)}`}>
-                    <span className={styles.dayNum}>{formatBirthdayLabel(m, d)}</span>
-                    <span className={styles.dayCard}>{MAJORS[bearingIndex(m, d)]}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+        {months.map(({ name, days }, mi) => (
+          <Fragment key={name}>
+            <section className={styles.monthBlock}>
+              <h2 className={styles.monthName}>{name}</h2>
+              <ul className={styles.dayList}>
+                {days.map(({ m, d }) => (
+                  <li key={`${m}-${d}`}>
+                    <Link className={styles.dayLink} href={`/birthday/${birthdaySlug(m, d)}`}>
+                      <span className={styles.dayNum}>{formatBirthdayLabel(m, d)}</span>
+                      <span className={styles.dayCard}>{MAJORS[bearingIndex(m, d)]}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            {mi === 5 && (
+              <div className="cta-group" style={{ textAlign: "center", margin: "4px 0" }}>
+                <Link href="/chart" className="btn-primary">SEE YOUR FULL CHART</Link>
+              </div>
+            )}
+          </Fragment>
         ))}
       </main>
       <Footer />
