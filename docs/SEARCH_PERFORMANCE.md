@@ -64,16 +64,18 @@ searches (see `/month/2026-08`).
 
 - **✅ DONE 2026-11-23 — `/gift` submitted to GSC + Bing.** Tali confirmed. Watch for it entering the
   index / first impressions in the next review or two.
-- **🧪 FIRST CLEAN READ DUE Dec 14 — year value-taste experiment.** Shipped **Dec 4** (`<details>` taste of the
-  real sample reading at the finder's buy step, `YearCardCalculator.tsx`). The Dec 7 read was only 3 days live
-  (not clean): finder 63 → saw-$15 47 → bought 2 (~4.3%, up from 1.7%). **Dec 14 is the first full week.** If
-  price-seers→buyers holds above ~4%, the taste worked; if it falls back to ~2%, the next value lever is
-  tightening the free 12-month wheel, then price. Do NOT touch it before then.
-- **✅ DONE + VERDICT — chart funnel instrumented, and it FLIPS the diagnosis.** `chart_buy_cta_viewed` first read
-  (Dec 7): /chart **20** → saw $12 **13 (65%)** → clicked **5 (~38%)** → paid **4 (80%)**. So the chart's leak is
-  **NOT visibility and NOT value — it's traffic volume.** It converts beautifully once seen; only 20 reached it.
-  NEXT: route the much larger birthday/birth-card traffic toward /chart (internal-link audit) — see this week's
-  optimization path #1. This is now an SEO/internal-linking job, not a paywall job.
+- **🧪 Year value-taste — first full week read (Dec 14) was WEAK + inconclusive.** Shipped Dec 4. Two weeks:
+  Dec 7 (partial) 47 saw-$15 → 2; Dec 14 (full) 33 → **0**. Combined ~80 → 2 (~2.5%), no visible lift. BUT Dec 14
+  was a 0-sale week for *everything*, so it's not a clean verdict. **Re-judge after another full week (Dec 21).**
+  If still ~2% with normal sales elsewhere, move to the next value lever (tighten the free 12-month wheel, then price).
+- **🚨 DEPLOY MISS CAUGHT Dec 14 — the chart-funnel CTAs (5c42750) sat unpushed for ~4 days.** Last turn's `git
+  push` didn't go through; local `main` was 2 ahead of origin. Production kept routing birth-card CTAs to the
+  `/tarot-birth-chart` explainer the whole time. **Pushed during the Dec 14 review.** Lesson: after a push,
+  verify `origin/main` actually advanced (or curl a production marker) — don't assume the push ran.
+- **🧪 FIRST REAL READ DUE Dec 21 — chart-funnel CTAs (5c42750), now actually live.** The Dec 7 "verdict" (chart
+  converts 65%→38%→80%, just starved of traffic) stands, but the FIX — routing birth-card/birthday traffic into
+  /chart via direct CTAs + the calculator-reveal button — only went live Dec 14. Dec 21 is its first true read:
+  does `/chart` visitor count rise (was 14–20) and do chart sales follow?
 - **👀 WATCH — SEO internal-link + FAQ changes are now LIVE** (deployed ~Nov 23). `/tarot-birth-card` keeps
   climbing (pos 24.9 → 16.8 → **15.7**); "tarot birth card" head term 60 → 42.9 → **38.3**. Compounding; keep watching.
 - **🤖 Bot filtering — lower priority now.** The Windows wave receded on its own this week (Windows 1,103 → 483);
@@ -182,6 +184,76 @@ is in bounds before building around this.
 
 **What to do now:** nothing to act on — it's a sessions game and we're early. Start noting the
 weekly organic **sessions** figure (from Vercel) alongside impressions, tracking toward 1,000.
+
+---
+
+## 2026-12-14 (window: GSC Sep 13–Dec 12 / Dec 7–14 Vercel) — ZERO sales on a quiet, softer week; AND a deploy miss: the chart-funnel CTAs never shipped
+
+Two findings, one of them on us. (1) **0 sales** — 0 signups, 0 Stripe sessions even started — after the 4-sale week.
+Traffic softened (real humans ~−9%, funnel volume down more), so it reads as a quiet mid-December week, not a
+breakage: nothing touching checkout changed, and the same code sold days ago. (2) **The chart-funnel CTAs
+(commit 5c42750) were never pushed** — local `main` was 2 ahead of origin. So production still routes every
+birth-card CTA to the `/tarot-birth-chart` explainer; **this week is NOT a read of that experiment — it never
+started.** (Pushed as part of this review.) The year value-taste (85de4c0) *did* ship Dec 4, so that one is a
+real, if weak, read.
+
+### ⭐ The two experiment reads
+- **Year value-taste (live since Dec 4), first full week:** finder **46** → saw $15 **33** → bought **0**.
+  Two weeks combined: ~80 price-seers → 2 buyers (~2.5%). **No lift visible yet.** But n is tiny and this was a
+  0-sale week for *everything*, so it's inconclusive, not a failure. The `/personal-year-card/sample` page drew
+  8 visitors (people using the taste's "read the whole sample" link), so the mechanism is being used.
+- **Chart-funnel CTAs: NOT DEPLOYED.** chart_buy_cta_viewed 7 is the OLD routing. Real first read is next week,
+  now that 5c42750 is live. (/chart 14 → saw $12 7 → bought 0 this week, on the old paths.)
+
+### 1. Google (GSC) — window ends Dec 12 (healthy, still climbing)
+- Cumulative **3,228 cl / 107,220 impr** (was 2,924 / 95,301). Last 7 (Dec 6–12): **351 cl / 13,749 impr** vs
+  prev **380 / 12,939** — clicks −8%, impr +6%, **position improved** (Dec 11–12 at pos 10.6 / 10.9, best yet).
+- `/personal-year-card` **102 cl / pos 8.4** (was 76 / 8.69) — still climbing. 2027 blog **117 cl / pos 8.56**.
+  `/birthday` 193 cl / pos 5.98. `/tarot-birth-card` **pos 16.07** (was 15.63) — plateaued/slightly slipped.
+- So Google is fine. No manual-action or indexing signal of trouble here; the 0 sales is a demand/volume story,
+  not a search-visibility one.
+
+### 2. Vercel — Dec 7–14 (−30% PV headline = bots + a real ~9% human dip)
+- Headline **1,024 visitors (−17%), 1,910 pv (−30%), bounce 80%.** Real humans **≈ 553** (iOS 351 + Android 154
+  + Mac 48) vs ~608 — down ~9%, driven by **Android 207 → 154**; iOS flat, US 359 flat. Bots steady (SG 267 + CN 66).
+- **Funnel volume down across the board:** year finder 63 → **46**, saw-$15 47 → **33**, chart CTA 13 → **7**,
+  birth-card finder 21 → **12**. Fewer people in the funnels, then 0 of them converted.
+- Referrers: Google 363, Bing-index (DDG 50 + Ecosia 17 + Bing 13) = **80**, **chatgpt.com 6** (up from 2),
+  facebook 3. **No checkout.stripe.com referral** — consistent with 0 sales.
+- Top pages: `/personal-year-card` 58 (#1), `/birthday` 36, `/tarot-birth-card` 31, `/tarot` 30, `/chart` 14,
+  `/personal-year-card/sample` 8, `/draw` 3 (still barely discovered).
+
+### 3. Bing-index (BWT)
+- Last 7 (Dec 6–12): **~14 clicks / ~349 impr** (was 15 / 271). Flat. Referrals 80/wk (was 90).
+
+### 4. AI citations (BWT)
+- Last 7 (Dec 6–12): **~267 total, ~38/day** (was ~50) — softer, but Dec 8–9 spiked (68, 75 / 11–18 pages).
+  chatgpt.com referral up to 6. Still healthy; the week's dip tracks the general traffic softening.
+
+### Mediavine Journey: health proxy only (resolved NO)
+~553 real humans/wk, still over the 1,000/30-day bar. Not pursuing.
+
+### Conversions: ZERO (the dog that didn't bark)
+From DB + live Stripe (owner/test excluded). **Dec 7–14: 0 signups → 0 paid → $0.** No Stripe session even
+started. Almost certainly demand/volume (funnel traffic down, mid-Dec lull) rather than a broken path — nothing
+touching checkout deployed, and the same code sold through Dec 7. **To rule breakage fully out, next step is a
+live buy-path smoke test.** All-time real paid unchanged at **11** (7 charts + 1 sub + 3 year readings).
+
+### Baseline to beat next week
+Google last-7: 351 cl / 13,749 impr (cum 3,228 / 107,220), pos improving (~10.9). Real humans ~553. Bing-index
+80 referrals. AI ~38/day. All-time paid 11. **Year funnel:** finder 46 → saw-$15 33 → 0. **Chart funnel (now
+deployed):** /chart 14 → saw-$12 7 → 0 (old routing — next week is the real first read of 5c42750).
+
+### Optimization paths / to explore
+Ranked by expected value:
+1. **Confirm the push stuck and the chart CTAs are live** (done this review) — then next week is the first true
+   read of whether routing birth-card traffic into /chart lifts chart conversion.
+2. **Smoke-test the live buy path** (chart + year checkout → Stripe page, no payment) to 100% rule out that the
+   0-sale week is a broken button, not just soft demand. Cheap insurance given the stakes.
+3. **Don't over-read one 0-sale week.** Sales have run 1–2–2–4–0; a zero after a four is regression to a low-
+   volume mean on a holiday-adjacent week, not a trend. Re-judge the value-taste after another full week.
+4. **Watch the Android dip** (207 → 154) — if it persists it's a real audience change; one week is noise.
+5. Google and indexing are healthy; no SEO action needed this week.
 
 ---
 
